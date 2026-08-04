@@ -8,7 +8,9 @@ LAN. Public repo `chilleno/home-control`. Plugin lives in `com.homecontrol.light
 - **pnpm only.** Studio's bundled node is v20 and cannot follow pnpm symlinks → installs use
   `--config.node-linker=hoisted`.
 - **Author identity is the alias `chillenow`** (manifest, package.json, git user.name). The real
-  name must never appear in tracked files — `scripts/check-sensitive.sh` blocks it (also LAN IPs,
+  name must never appear in tracked files — not even inside a grep pattern; the checker stores its
+  name pattern base64-encoded for exactly that reason (history was rewritten once, 2026-08-04, to
+  scrub it — don't make it necessary again). `scripts/check-sensitive.sh` blocks it (also LAN IPs,
   MACs, Tuya device ids, secret files) and runs as a pre-commit hook + inside the release build.
   Use RFC 5737 addresses (`192.0.2.x`) for test fixtures, never real LAN IPs.
 - `registry.json` / `devices.json` / `ws-port.js` hold Tuya local keys — git-ignored, never commit.
@@ -86,9 +88,18 @@ LAN-only by design — hence verify + retry + offline guidance instead of a clou
 - After a router blip both bulb stacks can zombie (ARP answers, nothing else) — only a wall
   power-cycle fixes it; the OFFLINE key + toast guidance exists for this.
 
-## Store submission (pending)
+## Store + community status (as of 2026-08-04)
 
-Everything staged in `store/`: `cover.png` (2:1), `banner-01/02.png` (3:2), `listing.md`
-(paste-ready EN/ES text + upload notes). Upload the built `.ulanziPlugin` at
-<https://ugc.ulanzistudio.com>. Roadmap in README: more device types (plugs, sensors,
-thermostats), more brands, Windows.
+- **Workshop submission: DONE, pending review.** v0.6.0 uploaded at <https://ugc.ulanzistudio.com>
+  (submission id 49) with 1:1 cover, 2 banners, all 7 language listings (EN/ES/zh written, rest
+  copied from EN), category Plugins/Lighting, devices D200/D200H/D200X, macOS both arches.
+- **Forum announcement live:** <https://bbs.ulanzistudio.com/forum.php?mod=viewthread&tid=534>
+  (board 插件分享 fid=10, account Chillenow via GitHub OAuth). Forum posts: 80-char title limit,
+  CAPTCHA on submit for new members, editor defaults to WYSIWYG — `switchEditor(0)` before
+  setting the textarea or the body is lost.
+- **GitHub release v0.6.0 published** with the `.ulanziPlugin` artifact attached.
+- Upload-form gotchas: the UGC uploader silently rejects `.ulanziPlugin` extension — rename the
+  zip to `.zip` (it parses the manifest fine); **plugin covers are 1:1** (`store/cover-square.png`),
+  the generic 2:1 cover guidance only applies to non-plugin works; every image goes through a
+  crop dialog. `store/` keeps both covers + banners + `listing.md` (paste-ready EN/ES text).
+- Roadmap in README: more device types (plugs, sensors, thermostats), more brands, Windows.
