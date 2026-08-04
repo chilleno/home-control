@@ -76,6 +76,6 @@
     }
   ],
   "Software": {
-    "MinVersion": "5.0"
+    "MinimumVersion": "5.0"
   }
 }

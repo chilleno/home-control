@@ -53,3 +53,10 @@ necesitan obtener su clave una sola vez, guiado paso a paso desde el panel de aj
 (cuenta gratuita de desarrollador Tuya — sin terminal).
 
 Requiere macOS y las bombillas en la misma red local.
+
+## Note — Software.MinVersion
+
+The current publishing guide says to use `Software.MinVersion`, but Ulanzi Studio (as of Aug 2026,
+v5.x) silently refuses to launch a plugin whose `Software` object contains that key — even next to
+`MinimumVersion`. The manifest therefore ships `MinimumVersion` only. If the store's auto-validation
+rejects it, flip the key at upload time and keep the local install on `MinimumVersion`.
