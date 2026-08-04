@@ -90,6 +90,10 @@ LAN-only by design — hence verify + retry + offline guidance instead of a clou
 
 ## Store + community status (as of 2026-08-04)
 
+- **Official publishing guide** ("How to quickly publish your plugin in Ulanzi Studio"):
+  <https://bbs.ulanzistudio.com/forum.php?mod=viewthread&tid=464> — folder structure, manifest
+  fields, icon/cover/banner specs, pre-upload checklist, ugc.ulanzistudio.com flow.
+
 - **Workshop submission: DONE, pending review.** v0.6.0 uploaded at <https://ugc.ulanzistudio.com>
   (submission id 49) with 1:1 cover, 2 banners, all 7 language listings (EN/ES/zh written, rest
   copied from EN), category Plugins/Lighting, devices D200/D200H/D200X, macOS both arches.
