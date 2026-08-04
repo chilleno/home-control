@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Light</title>
+  <link rel="stylesheet" href="../libs/css/uspi.css">
+  <link rel="stylesheet" href="./pi.css">
+</head>
+<body>
+  <div class="udpi-wrapper hidden uspi-wrapper">
+    <form id="property-inspector" onsubmit="return false">
+      <div class="panel">
+        <label for="target" data-localize>Light</label>
+        <select id="target"></select>
+
+        <label for="mode" data-localize>Press does</label>
+        <select id="mode">
+          <option value="toggle" data-localize>Toggle</option>
+          <option value="on" data-localize>Turn on</option>
+          <option value="off" data-localize>Turn off</option>
+        </select>
+
+        <label for="label" data-localize>Key label (optional)</label>
+        <input type="text" id="label" placeholder="empty = light name">
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="scan" data-localize>Scan network</button>
+          <button type="button" class="btn" id="identify" data-localize>Identify</button>
+        </div>
+        <div class="muted" id="status">Loading…</div>
+
+        <!-- Tuya setup is shared config, injected by pi-lights.js on every inspector -->
+        <div id="tuya-setup-slot"></div>
+
+        <details id="group-editor">
+          <summary data-localize>Groups</summary>
+          <label for="groupPick" data-localize>Group</label>
+          <select id="groupPick"></select>
+          <label for="groupName" data-localize>Name</label>
+          <input type="text" id="groupName" placeholder="Living room">
+          <label data-localize>Lights in this group</label>
+          <div id="groupMembers"></div>
+          <div class="actions">
+            <button type="button" class="btn primary" id="groupSave" data-localize>Save group</button>
+            <button type="button" class="btn" id="groupDelete" data-localize>Delete</button>
+          </div>
+          <div class="muted" data-localize>Groups are shared by every Home Control key.</div>
+        </details>
+      </div>
+    </form>
+  </div>
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script>window.PI_FIELDS = [
+    { id: 'target', default: '' },
+    { id: 'mode', default: 'toggle' },
+    { id: 'label', default: '' }
+  ];</script>
+  <script src="./pi-lights.js"></script>
+</body>
+</html>

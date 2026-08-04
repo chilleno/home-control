@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 196" width="196" height="196">
+  <rect width="196" height="196" rx="18" fill="#1f1f23"/>
+  <circle cx="98" cy="84" r="46" fill="none" stroke="#33333c" stroke-width="10"/>
+  <circle cx="98" cy="84" r="46" fill="none" stroke="#ffd6a0" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="202 289" transform="rotate(-90 98 84)"/>
+  <text x="98" y="100" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="52" font-weight="700" fill="#ffffff">+</text>
+  <text x="98" y="172" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#8b8b96">Brightness</text>
+</svg>

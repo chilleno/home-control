@@ -1,0 +1,61 @@
+{
+  "Name": "家居灯光控制",
+  "Description": "在局域网内本地控制 WiZ 和涂鸦（Tuya）智能灯泡：开关、调光、颜色、色温、场景和分组，按键实时显示每盏灯的真实状态。",
+  "Actions": [
+    {
+      "Name": "灯",
+      "Tooltip": "开关一盏灯、一个分组或所有灯。按键显示实时的开关状态和颜色。"
+    },
+    {
+      "Name": "亮度",
+      "Tooltip": "逐级调高或调低亮度，设定精确亮度，或长按按键连续调节。"
+    },
+    {
+      "Name": "颜色 / 场景",
+      "Tooltip": "为一盏灯或一个分组应用颜色、白光色温或场景。"
+    }
+  ],
+  "Localization": {
+    "Light": "灯",
+    "Press does": "按下时",
+    "Toggle": "切换",
+    "Turn on": "打开",
+    "Turn off": "关闭",
+    "Key label (optional)": "按键标签（可选）",
+    "Scan network": "扫描网络",
+    "Identify": "识别",
+    "Groups": "分组",
+    "Group": "分组",
+    "Name": "名称",
+    "Lights in this group": "该分组中的灯",
+    "Save group": "保存分组",
+    "Delete": "删除",
+    "Groups are shared by every Home Control key.": "分组在所有 Home Control 按键之间共享。",
+    "Brighter": "调亮",
+    "Dimmer": "调暗",
+    "Set exact level": "设定精确亮度",
+    "Step (%)": "步进（%）",
+    "Hold key to ramp": "长按连续调节",
+    "Level (%)": "亮度（%）",
+    "Apply": "应用",
+    "Colour": "颜色",
+    "White temperature": "白光色温",
+    "Scene": "场景",
+    "Temperature (K)": "色温（K）",
+    "Brightness (%, optional)": "亮度（%，可选）",
+    "Press again turns the light off": "再次按下将关灯",
+    "Off → turns on with this setting. On → turns off. One key does both.": "灯灭时 → 以此设置点亮。灯亮时 → 关闭。一个按键两种功能。",
+    "Tuya setup": "涂鸦设置",
+    "WiZ bulbs work straight away. Tuya bulbs are encrypted: each one has a secret key that only Tuya will hand out, so this takes three short steps — once.": "WiZ 灯泡即插即用。涂鸦灯泡采用加密通信：每个灯泡都有一个只有涂鸦云才能提供的密钥，因此需要完成三个简短步骤——仅需一次。",
+    "1. Create a free Tuya developer project": "1. 创建免费的涂鸦开发者项目",
+    "2. Link your phone app account": "2. 绑定手机 App 账号",
+    "3. Paste the project keys here": "3. 在此粘贴项目密钥",
+    "Open iot.tuya.com": "打开 iot.tuya.com",
+    "Data centre": "数据中心",
+    "Access ID / Client ID": "Access ID / Client ID",
+    "Access Secret": "Access Secret",
+    "Get my Tuya keys": "获取我的涂鸦密钥",
+    "Import devices.json": "导入 devices.json",
+    "Not connected yet.": "尚未连接。"
+  }
+}

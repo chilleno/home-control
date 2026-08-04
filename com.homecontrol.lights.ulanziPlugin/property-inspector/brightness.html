@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brightness</title>
+  <link rel="stylesheet" href="../libs/css/uspi.css">
+  <link rel="stylesheet" href="./pi.css">
+</head>
+<body>
+  <div class="udpi-wrapper hidden uspi-wrapper">
+    <form id="property-inspector" onsubmit="return false">
+      <div class="panel">
+        <label for="target" data-localize>Light</label>
+        <select id="target"></select>
+
+        <label for="mode" data-localize>Press does</label>
+        <select id="mode">
+          <option value="up" data-localize>Brighter</option>
+          <option value="down" data-localize>Dimmer</option>
+          <option value="set" data-localize>Set exact level</option>
+        </select>
+
+        <div data-when="mode=up,down">
+          <label for="step" data-localize>Step (%)</label>
+          <input type="number" id="step" min="1" max="50" step="1">
+          <label><input type="checkbox" id="hold"> <span data-localize>Hold key to ramp</span></label>
+        </div>
+
+        <div data-when="mode=set">
+          <label for="level" data-localize>Level (%)</label>
+          <input type="number" id="level" min="1" max="100" step="1">
+        </div>
+
+        <label for="label" data-localize>Key label (optional)</label>
+        <input type="text" id="label" placeholder="empty = light name">
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="scan" data-localize>Scan network</button>
+          <button type="button" class="btn" id="identify" data-localize>Identify</button>
+        </div>
+        <div class="muted" id="status">Loading…</div>
+        <div id="tuya-setup-slot"></div>
+      </div>
+    </form>
+  </div>
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script>window.PI_FIELDS = [
+    { id: 'target', default: '' },
+    { id: 'mode', default: 'up' },
+    { id: 'step', default: 10 },
+    { id: 'hold', default: true },
+    { id: 'level', default: 50 },
+    { id: 'label', default: '' }
+  ];</script>
+  <script src="./pi-lights.js"></script>
+</body>
+</html>

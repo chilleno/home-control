@@ -1,0 +1,61 @@
+{
+  "Name": "Luces Home Control",
+  "Description": "Controla bombillas WiZ y Tuya en tu red local: encender, atenuar, color, temperatura de blanco, escenas y grupos, con teclas que muestran el estado real de cada luz.",
+  "Actions": [
+    {
+      "Name": "Luz",
+      "Tooltip": "Enciende o apaga una luz, un grupo o todas. La tecla muestra el estado y el color reales."
+    },
+    {
+      "Name": "Brillo",
+      "Tooltip": "Sube o baja el brillo, fija un nivel exacto, o mantén pulsada la tecla para regular."
+    },
+    {
+      "Name": "Color / Escena",
+      "Tooltip": "Aplica un color, una temperatura de blanco o una escena a una luz o grupo."
+    }
+  ],
+  "Localization": {
+    "Light": "Luz",
+    "Press does": "Al pulsar",
+    "Toggle": "Alternar",
+    "Turn on": "Encender",
+    "Turn off": "Apagar",
+    "Key label (optional)": "Etiqueta de la tecla (opcional)",
+    "Scan network": "Buscar en la red",
+    "Identify": "Identificar",
+    "Groups": "Grupos",
+    "Group": "Grupo",
+    "Name": "Nombre",
+    "Lights in this group": "Luces de este grupo",
+    "Save group": "Guardar grupo",
+    "Delete": "Eliminar",
+    "Groups are shared by every Home Control key.": "Los grupos se comparten entre todas las teclas de Home Control.",
+    "Brighter": "Más brillo",
+    "Dimmer": "Menos brillo",
+    "Set exact level": "Fijar nivel exacto",
+    "Step (%)": "Paso (%)",
+    "Hold key to ramp": "Mantener pulsado para regular",
+    "Level (%)": "Nivel (%)",
+    "Apply": "Aplicar",
+    "Colour": "Color",
+    "White temperature": "Temperatura de blanco",
+    "Scene": "Escena",
+    "Temperature (K)": "Temperatura (K)",
+    "Brightness (%, optional)": "Brillo (%, opcional)",
+    "Press again turns the light off": "Pulsar de nuevo apaga la luz",
+    "Off → turns on with this setting. On → turns off. One key does both.": "Apagada → se enciende con este ajuste. Encendida → se apaga. Una sola tecla hace ambas.",
+    "Tuya setup": "Configurar Tuya",
+    "WiZ bulbs work straight away. Tuya bulbs are encrypted: each one has a secret key that only Tuya will hand out, so this takes three short steps — once.": "Las bombillas WiZ funcionan directamente. Las Tuya van cifradas: cada una tiene una clave secreta que solo Tuya entrega, así que esto lleva tres pasos cortos — una sola vez.",
+    "1. Create a free Tuya developer project": "1. Crea un proyecto gratuito de desarrollador Tuya",
+    "2. Link your phone app account": "2. Vincula la cuenta de tu app móvil",
+    "3. Paste the project keys here": "3. Pega aquí las claves del proyecto",
+    "Open iot.tuya.com": "Abrir iot.tuya.com",
+    "Data centre": "Centro de datos",
+    "Access ID / Client ID": "Access ID / Client ID",
+    "Access Secret": "Access Secret",
+    "Get my Tuya keys": "Obtener mis claves Tuya",
+    "Import devices.json": "Importar devices.json",
+    "Not connected yet.": "Sin conectar todavía."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "Name": "Home Control Lights",
+  "Description": "Control WiZ and Tuya smart bulbs locally over your LAN — toggle, dim, colour, white temperature, scenes and groups, with keys that show the real state of each light.",
+  "Actions": [
+    {
+      "Name": "Light",
+      "Tooltip": "Toggle a light, a group, or all lights. The key shows the live on/off state and colour."
+    },
+    {
+      "Name": "Brightness",
+      "Tooltip": "Step brightness up or down, set an exact level, or hold the key to ramp."
+    },
+    {
+      "Name": "Colour / Scene",
+      "Tooltip": "Apply a colour, a white temperature, or a scene to a light or group."
+    }
+  ],
+  "Localization": {
+    "Light": "Light",
+    "Press does": "Press does",
+    "Toggle": "Toggle",
+    "Turn on": "Turn on",
+    "Turn off": "Turn off",
+    "Key label (optional)": "Key label (optional)",
+    "Scan network": "Scan network",
+    "Identify": "Identify",
+    "Groups": "Groups",
+    "Group": "Group",
+    "Name": "Name",
+    "Lights in this group": "Lights in this group",
+    "Save group": "Save group",
+    "Delete": "Delete",
+    "Groups are shared by every Home Control key.": "Groups are shared by every Home Control key.",
+    "Brighter": "Brighter",
+    "Dimmer": "Dimmer",
+    "Set exact level": "Set exact level",
+    "Step (%)": "Step (%)",
+    "Hold key to ramp": "Hold key to ramp",
+    "Level (%)": "Level (%)",
+    "Apply": "Apply",
+    "Colour": "Colour",
+    "White temperature": "White temperature",
+    "Scene": "Scene",
+    "Temperature (K)": "Temperature (K)",
+    "Brightness (%, optional)": "Brightness (%, optional)",
+    "Press again turns the light off": "Press again turns the light off",
+    "Off → turns on with this setting. On → turns off. One key does both.": "Off → turns on with this setting. On → turns off. One key does both.",
+    "Tuya setup": "Tuya setup",
+    "WiZ bulbs work straight away. Tuya bulbs are encrypted: each one has a secret key that only Tuya will hand out, so this takes three short steps — once.": "WiZ bulbs work straight away. Tuya bulbs are encrypted: each one has a secret key that only Tuya will hand out, so this takes three short steps — once.",
+    "1. Create a free Tuya developer project": "1. Create a free Tuya developer project",
+    "2. Link your phone app account": "2. Link your phone app account",
+    "3. Paste the project keys here": "3. Paste the project keys here",
+    "Open iot.tuya.com": "Open iot.tuya.com",
+    "Data centre": "Data centre",
+    "Access ID / Client ID": "Access ID / Client ID",
+    "Access Secret": "Access Secret",
+    "Get my Tuya keys": "Get my Tuya keys",
+    "Import devices.json": "Import devices.json",
+    "Not connected yet.": "Not connected yet."
+  }
+}

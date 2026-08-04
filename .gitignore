@@ -1,0 +1,11 @@
+node_modules/
+devices.json
+dist/
+*.log
+.DS_Store
+.playwright-screenshots/
+.playwright-mcp/
+
+# runtime registry — contains Tuya local keys, never commit
+com.homecontrol.lights.ulanziPlugin/registry.json
+com.homecontrol.lights.ulanziPlugin/ws-port.js

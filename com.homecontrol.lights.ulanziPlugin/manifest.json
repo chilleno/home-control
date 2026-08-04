@@ -1,0 +1,81 @@
+{
+  "UUID": "com.homecontrol.lights.plugin",
+  "Name": "Home Control Lights",
+  "Description": "Control WiZ and Tuya smart bulbs locally over your LAN — toggle, dim, colour, white temperature, scenes and groups, with keys that show the real state of each light.",
+  "Overview": "Local LAN control for WiZ and Tuya bulbs, straight from the deck.",
+  "Author": "chillenow",
+  "Version": "0.6.0",
+  "Icon": "resources/icon.svg",
+  "Banner": [
+    "resources/banner-01.png",
+    "resources/banner-02.png"
+  ],
+  "Category": "Home Control",
+  "CategoryIcon": "resources/category.svg",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "PrivateAPI": true,
+  "SupportedInMultiActions": false,
+  "Actions": [
+    {
+      "Name": "Light",
+      "Tooltip": "Toggle a light, a group, or all lights. The key shows the live on/off state and colour.",
+      "Icon": "resources/action-light.svg",
+      "PropertyInspectorPath": "property-inspector/light.html",
+      "UUID": "com.homecontrol.lights.plugin.light",
+      "States": [
+        {
+          "Name": "Light",
+          "Image": "resources/action-light.svg"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Brightness",
+      "Tooltip": "Step brightness up or down, set an exact level, or hold the key to ramp.",
+      "Icon": "resources/action-brightness.svg",
+      "PropertyInspectorPath": "property-inspector/brightness.html",
+      "UUID": "com.homecontrol.lights.plugin.brightness",
+      "States": [
+        {
+          "Name": "Brightness",
+          "Image": "resources/action-brightness.svg"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Colour / Scene",
+      "Tooltip": "Apply a colour, a white temperature, or a scene to a light or group.",
+      "Icon": "resources/action-preset.svg",
+      "PropertyInspectorPath": "property-inspector/preset.html",
+      "UUID": "com.homecontrol.lights.plugin.preset",
+      "States": [
+        {
+          "Name": "Colour / Scene",
+          "Image": "resources/action-preset.svg"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.15"
+    }
+  ],
+  "Software": {
+    "MinVersion": "5.0"
+  }
+}
