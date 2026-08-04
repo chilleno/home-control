@@ -1,5 +1,9 @@
 # Home Control Lights — Ulanzi D200 plugin
 
+<p align="center">
+  <img src="store/cover-square.png" alt="Home Control Lights" width="420">
+</p>
+
 [![Release](https://img.shields.io/github/v/release/chilleno/home-control?include_prereleases&label=release)](https://github.com/chilleno/home-control/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
