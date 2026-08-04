@@ -1,0 +1,76 @@
+# Home Control — project context for Claude
+
+Ulanzi Stream Controller D200 plugin (macOS) controlling WiZ + Tuya Wi-Fi bulbs 100% over local
+LAN. Public repo `chilleno/home-control`. Plugin lives in `com.homecontrol.lights.ulanziPlugin/`.
+
+## Ground rules
+
+- **pnpm only.** Studio's bundled node is v20 and cannot follow pnpm symlinks → installs use
+  `--config.node-linker=hoisted`.
+- **Author identity is the alias `chillenow`** (manifest, package.json, git user.name). The real
+  name must never appear in tracked files — `scripts/check-sensitive.sh` blocks it (also LAN IPs,
+  MACs, Tuya device ids, secret files) and runs as a pre-commit hook + inside the release build.
+  Use RFC 5737 addresses (`192.0.2.x`) for test fixtures, never real LAN IPs.
+- `registry.json` / `devices.json` / `ws-port.js` hold Tuya local keys — git-ignored, never commit.
+  The live registry is only in the installed copy under
+  `~/Library/Application Support/Ulanzi/UlanziDeck/Plugins/com.homecontrol.lights.ulanziPlugin/`
+  (install.sh preserves it).
+- Releases: semver. Bump `manifest.json` + `package.json`, date the `CHANGELOG.md` entry, commit,
+  tag `vX.Y.Z`, `gh release create` with the artifact from `scripts/build-release.sh` (checks +
+  tests + hoisted prod deps + zip → `dist/*.ulanziPlugin`, < 50 MB).
+
+## Workflows
+
+```sh
+cd com.homecontrol.lights.ulanziPlugin
+pnpm test                      # smoke (fake WiZ bulb) + tuya + cloud units — no hardware
+pnpm check                     # syntax check with Studio's actual node runtime
+../install.sh                  # deploy to Studio (rsync, keeps registry.json)
+pkill -x UlanziDeck; sleep 3; open -a "Ulanzi Studio"   # restart Studio to reload JS
+../scripts/build-release.sh    # store-ready .ulanziPlugin into dist/
+```
+
+Plugin log (Studio drops info-level — the plugin logs at **warn** on purpose):
+`~/Library/Application Support/Ulanzi/UlanziDeck/logs/com.homecontrol.lights.log`
+
+## Architecture (`plugin/`)
+
+- `app.js` — $UD wiring, key dispatch, optimistic icons (`predictionFor`), BUSY deadline guard,
+  offline press guard (≥90 s unreachable → power-cycle toast; all out → router hint)
+- `state.js` — DeviceManager: driver lifecycle, polling, groups; `apply(target, fn, {expect})`
+  verifies every command against the bulb's real state, retries once, then fails loudly;
+  `stateMatches` tolerances: brightness ±5, kelvin ±200, rgb ±16
+- `devices/wiz.js` — UDP 38899 + syncPilot push; verification via side-effect-free getPilot
+- `devices/tuya.js` — tuyapi 7.7.1, protocol 3.4 sessions
+- `icons.js` — 196×196 SVG keys; panel tint from bulb colour = at-a-glance state; OFFLINE overlay
+- `property-inspector/` — PI pages; `pi.css` `.btn` must keep `width:auto` etc. because SDK
+  `libs/css/uspi.css` forces every `<button>` to 124×32px (labels overflow otherwise)
+
+## Hard-won gotchas (do not re-learn these)
+
+- **tuyapi `get({schema:true})` can morph into a SET** on some replies → visible blink. Never
+  query on poll/verify paths; Tuya verification uses the bulb's own push frames
+  (`confirmedState`, frame-derived — optimistic state would always match by construction).
+- **tuyapi `disconnect()` is a no-op while `_connected === false`** → half-open sockets leak and
+  hold the bulb's only session slot. Always `#destroyDevice` (removeListeners + disconnect +
+  clear ping timers + `client?.destroy()`).
+- **Tuya 3.4 sessions expire when idle (~25 s)** and the bulb silently swallows writes while
+  answering heartbeats → stale-session re-handshake before writes + retry-once on timeout.
+- **DPS write order matters**: colour/temp/scene frames BEFORE the power frame, else off→on
+  flashes the previous colour.
+- **`Software.MinVersion` (per the current publishing guide) makes Studio v5.x silently refuse to
+  launch the plugin** — even alongside `MinimumVersion`. Manifest ships `MinimumVersion` only;
+  note in `store/listing.md`. Flip only if the store validator demands it, upload-time only.
+- WiZ bulbs default to ON after power loss (bulb-side setting, WiZ app → Power loss recovery);
+  the plugin logs `turned on outside the deck` but cannot change it.
+- Timeout timers must NOT be `unref`'d — an unref'd timer can fail to fire when it's the only
+  pending work (the exact hung-call case it guards).
+- After a router blip both bulb stacks can zombie (ARP answers, nothing else) — only a wall
+  power-cycle fixes it; the OFFLINE key + toast guidance exists for this.
+
+## Store submission (pending)
+
+Everything staged in `store/`: `cover.png` (2:1), `banner-01/02.png` (3:2), `listing.md`
+(paste-ready EN/ES text + upload notes). Upload the built `.ulanziPlugin` at
+<https://ugc.ulanzistudio.com>. Roadmap in README: more device types (plugs, sensors,
+thermostats), more brands, Windows.
