@@ -1,4 +1,4 @@
-## 0.6.0 — unreleased
+## 0.6.0 — 2026-08-04
 
 - **Every press is now verified against the bulb's real state.** After on/off, brightness, colour,
   temperature or scene, the plugin reads the actual result back (WiZ: one side-effect-free getPilot;
