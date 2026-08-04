@@ -46,6 +46,24 @@ Plugin log (Studio drops info-level — the plugin logs at **warn** on purpose):
 - `property-inspector/` — PI pages; `pi.css` `.btn` must keep `width:auto` etc. because SDK
   `libs/css/uspi.css` forces every `<button>` to 124×32px (labels overflow otherwise)
 
+## WiZ vs Tuya — brand differences that shaped the code
+
+| | WiZ | Tuya |
+|---|---|---|
+| Transport | UDP 38899, plaintext JSON, stateless | TCP 6668, AES-encrypted, stateful session |
+| Auth | none | per-device **local key** (only the Tuya cloud hands it out; changes on re-pair) |
+| Discovery | responds to broadcast + unicast getPilot | passive broadcast listen (UDP 6666/6667) + TCP probe; id/key matched via cloud API |
+| State push | `syncPilot` after registration (UDP 38900) | `data`/`dp-refresh` frames on the persistent socket (~300 ms after a write) |
+| Safe state read | `getPilot` — side-effect-free, ~40 ms; used for verification | **no safe query** (tuyapi get can morph into SET → blink); verify from push frames only |
+| Sessions | n/a | protocol 3.4 handshake; expires idle ~25 s; bulb swallows writes but still answers pings; **one local client slot** — close Smart Life app while testing |
+| Command shape | one setPilot with everything | one frame per DPS, 100 ms gap, mode/value frames before power frame |
+| Brightness | 10–100 (below 10 clamps) | 10–1000 device scale (spec-dependent, read from cloud spec) |
+| After power loss | defaults to ON (app setting "Power loss recovery") | keeps last state |
+| Failure mode after router blip | network stack zombies (ARP only) | same, plus half-open sockets if the driver isn't careful |
+
+Phone apps look immune to LAN faults because they go through the vendor **cloud**; this plugin is
+LAN-only by design — hence verify + retry + offline guidance instead of a cloud fallback.
+
 ## Hard-won gotchas (do not re-learn these)
 
 - **tuyapi `get({schema:true})` can morph into a SET** on some replies → visible blink. Never
