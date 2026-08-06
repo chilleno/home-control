@@ -90,22 +90,37 @@ LAN-only by design — hence verify + retry + offline guidance instead of a clou
 - After a router blip both bulb stacks can zombie (ARP answers, nothing else) — only a wall
   power-cycle fixes it; the OFFLINE key + toast guidance exists for this.
 
-## Store + community status (as of 2026-08-04)
+## Store + community status (as of 2026-08-06)
 
 - **Official publishing guide** ("How to quickly publish your plugin in Ulanzi Studio"):
   <https://bbs.ulanzistudio.com/forum.php?mod=viewthread&tid=464> — folder structure, manifest
   fields, icon/cover/banner specs, pre-upload checklist, ugc.ulanzistudio.com flow.
 
-- **Workshop submission: DONE, pending review.** v0.6.0 uploaded at <https://ugc.ulanzistudio.com>
-  (submission id 49) with 1:1 cover, 2 banners, all 7 language listings (EN/ES/zh written, rest
-  copied from EN), category Plugins/Lighting, devices D200/D200H/D200X, macOS both arches.
+- **Workshop submission: v0.6.1 in review.** Original v0.6.0 upload (submission id 49,
+  2026-08-04) was edited in place on 2026-08-06 after admin feedback: new zip, version 0.6.1,
+  update note about the MinVersion fix. 1:1 cover, 2 banners, 7 language listings (EN/ES/zh
+  written, rest copied from EN), supported languages SC/EN/ES, devices D200/D200H/D200X,
+  macOS both arches.
 - **Forum announcement live:** <https://bbs.ulanzistudio.com/forum.php?mod=viewthread&tid=534>
-  (board 插件分享 fid=10, account Chillenow via GitHub OAuth). Forum posts: 80-char title limit,
+  (board 插件分享 fid=10, account Chillenow via GitHub OAuth). Admin chxdon replied there with
+  the correct `Software.MinVersion` declaration (see gotchas). Forum posts: 80-char title limit,
   CAPTCHA on submit for new members, editor defaults to WYSIWYG — `switchEditor(0)` before
   setting the textarea or the body is lost.
-- **GitHub release v0.6.0 published** with the `.ulanziPlugin` artifact attached.
+- **GitHub releases v0.6.0 + v0.6.1 published** with the `.ulanziPlugin` artifacts attached.
 - Upload-form gotchas: the UGC uploader silently rejects `.ulanziPlugin` extension — rename the
   zip to `.zip` (it parses the manifest fine); **plugin covers are 1:1** (`store/cover-square.png`),
   the generic 2:1 cover guidance only applies to non-plugin works; every image goes through a
   crop dialog. `store/` keeps both covers + banners + `listing.md` (paste-ready EN/ES text).
+- **UGC edit-review dialog gotchas** (ugc.ulanzistudio.com → Personal Center → edit pending work):
+  - "Save review changes" only fires from a real (trusted) user click — automation clicks and
+    JS-dispatched clicks close the dialog without any API request. Stage the form, then the
+    user presses Save manually.
+  - Values injected via native-setter + `input` event show in the DOM but never reach the Vue
+    form state and get silently dropped on save. Only real typing / Playwright `fill()` sticks.
+  - The dialog prefills every language's "Detailed introduction" with that language's *Summary*
+    (server data is fine — display/model bug), and editing one tab can wipe another tab's
+    detail back to the summary. After any edit session, re-check all 7 tabs before saving.
+  - The 7 language *tab* buttons (`button.lang-tab`) and the 7 "Supported languages" *chips*
+    (`button.chip`, section 4) share the same labels — target by class or you'll toggle
+    the publish-scope chips instead of switching tabs.
 - Roadmap in README: more device types (plugs, sensors, thermostats), more brands, Windows.
