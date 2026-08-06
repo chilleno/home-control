@@ -1,6 +1,6 @@
 {
   "name": "home-control-lights",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Ulanzi D200 plugin: control WiZ and Tuya smart bulbs locally over LAN.",
   "author": "chillenow",
   "license": "MIT",
@@ -13,7 +13,7 @@
     "test": "node test/smoke.js && node test/tuya.test.js && node test/cloud.test.js",
     "scan": "node plugin/cli.js scan",
     "try": "node plugin/cli.js try",
-    "check": "/Applications/Ulanzi Studio.app/Contents/MacOS/NodeJS/node --check plugin/app.js"
+    "check": "'/Applications/Ulanzi Studio.app/Contents/MacOS/NodeJS/node' --check plugin/app.js"
   },
   "dependencies": {
     "tuyapi": "7.7.1",

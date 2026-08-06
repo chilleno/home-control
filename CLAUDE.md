@@ -78,9 +78,11 @@ LAN-only by design — hence verify + retry + offline guidance instead of a clou
   answering heartbeats → stale-session re-handshake before writes + retry-once on timeout.
 - **DPS write order matters**: colour/temp/scene frames BEFORE the power frame, else off→on
   flashes the previous colour.
-- **`Software.MinVersion` (per the current publishing guide) makes Studio v5.x silently refuse to
-  launch the plugin** — even alongside `MinimumVersion`. Manifest ships `MinimumVersion` only;
-  note in `store/listing.md`. Flip only if the store validator demands it, upload-time only.
+- **`Software.MinVersion` values compare against Studio's INTERNAL software version, which is 3.x**
+  (marketplace plugins ship 3.0.11 etc.) even though the app markets itself as v5.x. Our old
+  `MinVersion: "5.0"` failure was the value being too high, not the key. Per admin reply on forum
+  thread 534, manifest ships `"Software": { "MinVersion": "3.1.9" }` (since v0.6.1, verified
+  launching locally). `MinimumVersion` was our non-standard interim workaround — don't revert to it.
 - WiZ bulbs default to ON after power loss (bulb-side setting, WiZ app → Power loss recovery);
   the plugin logs `turned on outside the deck` but cannot change it.
 - Timeout timers must NOT be `unref`'d — an unref'd timer can fail to fire when it's the only

@@ -4,7 +4,7 @@
   "Description": "Control WiZ and Tuya smart bulbs locally over your LAN — toggle, dim, colour, white temperature, scenes and groups, with keys that show the real state of each light.",
   "Overview": "Local LAN control for WiZ and Tuya bulbs, straight from the deck.",
   "Author": "chillenow",
-  "Version": "0.6.0",
+  "Version": "0.6.1",
   "Icon": "resources/icon.svg",
   "Banner": [
     "resources/banner-01.png",
@@ -76,6 +76,6 @@
     }
   ],
   "Software": {
-    "MinimumVersion": "5.0"
+    "MinVersion": "3.1.9"
   }
 }

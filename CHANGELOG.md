@@ -1,3 +1,12 @@
+## 0.6.1 — 2026-08-06
+
+- **Manifest declares `Software.MinVersion: "3.1.9"`** per Ulanzi admin guidance on the forum
+  announcement thread. Studio's software versioning is 3.x internally (marketplace plugins ship
+  `MinVersion` values like 3.0.11); the earlier launch failure came from the value `"5.0"`
+  exceeding the running Studio version, not from the key itself. Replaces the non-standard
+  `MinimumVersion` workaround. Verified locally: Studio launches the plugin with the new manifest.
+- `pnpm check` script quoted so the space in `/Applications/Ulanzi Studio.app` no longer breaks it.
+
 ## 0.6.0 — 2026-08-04
 
 - **Every press is now verified against the bulb's real state.** After on/off, brightness, colour,

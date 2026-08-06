@@ -56,7 +56,8 @@ Requiere macOS y las bombillas en la misma red local.
 
 ## Note — Software.MinVersion
 
-The current publishing guide says to use `Software.MinVersion`, but Ulanzi Studio (as of Aug 2026,
-v5.x) silently refuses to launch a plugin whose `Software` object contains that key — even next to
-`MinimumVersion`. The manifest therefore ships `MinimumVersion` only. If the store's auto-validation
-rejects it, flip the key at upload time and keep the local install on `MinimumVersion`.
+Resolved (2026-08-06, admin reply on forum thread 534): the manifest ships
+`"Software": { "MinVersion": "3.1.9" }`. Studio's *software* versioning is 3.x internally (the app
+markets itself as 5.x, but marketplace plugins declare `MinVersion` values like 3.0.11) — the earlier
+"refuses to launch" failure was our value `"5.0"` exceeding the running Studio version, not the key
+itself. Verified locally on v0.6.1: Studio launches the plugin with this manifest.
