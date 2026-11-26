@@ -9,3 +9,8 @@ dist/
 # runtime registry — contains Tuya local keys, never commit
 com.homecontrol.lights.ulanziPlugin/registry.json
 com.homecontrol.lights.ulanziPlugin/ws-port.js
+
+# env files (never commit secrets)
+.env
+.env.*
+!.env.example
